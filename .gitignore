@@ -1,0 +1,16 @@
+# IntelliJ IDEA project files
+.idea/
+*.iml
+
+# Compiled output folders
+out/
+target/
+bin/
+
+# Temporary or log files
+*.log
+*.tmp
+
+# OS junk files
+.DS_Store
+Thumbs.db
