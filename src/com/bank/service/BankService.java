@@ -98,6 +98,13 @@ public class BankService {
                 .collect(Collectors.toList());
     }
 
+    public void showBalance(String accountNumber) throws AccountNotFoundException {
+        Account acc = getAccount(accountNumber);
+        System.out.println("Account No: " + acc.getAccountNumber());
+        System.out.println("Holder: " + acc.getAccountHolderName());
+        System.out.println("Balance: ₹" + acc.getBalance());
+    }
+
     public Collection<Account> getAllAccounts() {
         return accounts.values();
     }

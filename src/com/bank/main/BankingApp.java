@@ -71,14 +71,20 @@ public class BankingApp {
             boolean back = false;
             while (!back) {
                 showAccountMenu();
-                int choice = Integer.parseInt(sc.nextLine().trim());
-                switch (choice) {
-                    case 1 -> deposit(accNo);
-                    case 2 -> withdraw(accNo);
-                    case 3 -> transfer(accNo);
-                    case 4 -> showBalance(accNo);
-                    case 5 -> back = true;
-                    default -> System.out.println("Invalid choice.");
+                String input = sc.nextLine().trim();
+                if (input.isEmpty()) continue; // skip empty newlines
+                try {
+                    int choice = Integer.parseInt(input);
+                    switch (choice) {
+                        case 1 -> deposit(accNo);
+                        case 2 -> withdraw(accNo);
+                        case 3 -> transfer(accNo);
+                        case 4 -> showBalance(accNo);
+                        case 5 -> back = true;
+                        default -> System.out.println("Invalid choice.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a valid number.");
                 }
             }
         } catch (AccountNotFoundException e) {
